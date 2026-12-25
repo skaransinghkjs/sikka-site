@@ -8,7 +8,9 @@
   }
 
   var root = document.documentElement;
-  root.classList.add('js');
+  // Only hide the no-JS early-access section when the pop-up can really work.
+  var hasDialog = typeof HTMLDialogElement === 'function' && typeof HTMLDialogElement.prototype.showModal === 'function' && !!document.getElementById('ea-dialog');
+  if (hasDialog) { root.classList.add('js'); }
 
   var dlg = document.getElementById('ea-dialog');
   var closeBtn = document.getElementById('ea-close');
@@ -23,7 +25,7 @@
   function unlock() {
     document.body.classList.remove('locked');
     document.body.style.top = '';
-    window.scrollTo(0, scrollY);
+    window.scrollTo({ top: scrollY, behavior: 'instant' });
   }
 
   function openDlg(trigger) {
@@ -55,11 +57,15 @@
 
   var triggers = document.querySelectorAll('[data-ea]');
   Array.prototype.forEach.call(triggers, function (el) {
+    if (hasDialog) { el.setAttribute('aria-haspopup', 'dialog'); }
     el.addEventListener('click', function (e) {
       if (openDlg(el)) { e.preventDefault(); }
     });
   });
 
   // Optional: exact match only, nothing from the hash is ever used otherwise.
-  if (window.location.hash === '#early-access') { openDlg(null); }
+  if (hasDialog && window.location.hash === '#early-access') { openDlg(null); }
+  window.addEventListener('hashchange', function () {
+    if (hasDialog && window.location.hash === '#early-access') { openDlg(null); }
+  });
 })();

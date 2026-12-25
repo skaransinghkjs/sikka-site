@@ -2,7 +2,7 @@
 
 Plain static site: HTML + one CSS file + one JS file. No framework, no build step, no dependencies, no third-party requests (system fonts only).
 
-Files: `index.html`, `404.html`, `site.css`, `noscript.css`, `app.js`, `assets/`, `site.webmanifest`, `robots.txt`, `.nojekyll`, `scripts/check-site.sh`.
+Files: `index.html`, `404.html`, `site.css`, `app.js`, `assets/`, `site.webmanifest`, `robots.txt`, `.nojekyll`, `scripts/check-site.sh`.
 
 ## Preview
     python3 -m http.server 8765 --bind 127.0.0.1
@@ -20,7 +20,15 @@ Then run `scripts/check-site.sh --release`; it fails while the placeholder is st
     scripts/check-site.sh            # security + link checks
     scripts/check-site.sh --release  # also fails on the form placeholder
 
+The check fails on: any href/src not root-relative, `#`, mailto or allow-listed (single/double/unquoted, multi-line), external script/img/link, protocol-relative URLs, CSP not the first element of `<head>` in index.html and 404.html, CSP with `*`/`data:`/`http:`/`unsafe-*`, forbidden APIs in app.js (`Function(`, `eval(`, string `setTimeout`, innerHTML, outerHTML, insertAdjacentHTML, document.write), `on*=` handlers, `style=` attributes, `<style>` and inline `<script>`. The Google Form link must match `https://docs.google.com/forms/d/e/<id>/viewform` exactly.
+
 ## Deploy on GitHub Pages with a custom domain
+0. **Domain safety first (prevents domain takeover).**
+   - GitHub profile Settings > Pages > "Add a domain", add the `_github-pages-challenge-<user>` TXT record at your DNS provider, then click Verify.
+   - Set the custom domain on THIS site repo only. Never set it on the `skaransinghkjs.github.io` user site: the sikka-legal links live under that address and would start redirecting to the custom domain.
+   - Only after the domain is verified and set, create the A/CNAME DNS records (step 4).
+   - Never use wildcard DNS records (`*.domain`).
+   - When retiring the site: delete the DNS records first, then remove the custom domain or the repo.
 1. Create a GitHub repo (e.g. `sikka-site`), push this folder to `main`.
 2. Repo Settings > Pages > Build and deployment: Source "Deploy from a branch", branch `main`, folder `/ (root)`.
 3. Add the `CNAME` file (below), push. In Settings > Pages enter the custom domain too.
@@ -42,10 +50,10 @@ Then run `scripts/check-site.sh --release`; it fails while the placeholder is st
 - No inline scripts, no `on*=` handlers, no `style=` attributes, no `<style>` blocks. All JS in `/app.js` (`defer`, `addEventListener`).
 - No `innerHTML`/`outerHTML`/`document.write`/`eval`; the site has no forms and no user input.
 - `location.hash` is only compared exactly with `#early-access`.
-- Frame-buster in `app.js` (`top.location = self.location`). Note: a meta CSP cannot set `frame-ancestors`; GitHub Pages cannot send headers, so this is the best available.
+- Frame-buster in `app.js` (`top.location = self.location`), best effort only. A meta CSP cannot set `frame-ancestors`; GitHub Pages cannot send headers, so this is the best available.
 - Referrer policy `strict-origin-when-cross-origin`; every external link has `rel="noopener noreferrer"`.
 - External hosts allow-listed (enforced by `check-site.sh`): apps.apple.com (Sikka app), docs.google.com/forms, skaransinghkjs.github.io/sikka-legal, mailto link.
 - No third-party scripts, fonts, analytics or CDNs. The only data collection is the Google Form, which is on Google's site.
 
 ## No-JS behaviour
-Android buttons are links to `#early-access`, a section at the bottom of the page. It is hidden by default and shown only through `noscript.css`, which is loaded inside `<noscript>` in `<head>` (so no inline style is needed).
+Android buttons are links to `#early-access`, a section at the bottom of the page. It is visible by default; `app.js` adds the `js` class to `<html>` (which hides it) only when `<dialog>`/`showModal` is supported. So no-JS, a JS failure and old browsers (Safari before 15.4) all see the early-access content and the Google Form link there.
