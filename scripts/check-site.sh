@@ -10,11 +10,12 @@ os.chdir(root)
 fails=[]
 def bad(m): fails.append(m)
 def rd(f): return open(f,encoding='utf-8').read()
-pages=['index.html','404.html']
+pages=['index.html','404.html','early-access.html']
 APP='https://apps.apple.com/app/id6843306898'
 LEGAL=['https://skaransinghkjs.github.io/sikka-legal/'+x+'.html' for x in ('privacy','terms','support')]
 OWN='https://sikkaexpense.in'
-OWN_OK=(OWN+'/',OWN+'/assets/og-image.png')
+OWN_OK=(OWN+'/',OWN+'/assets/og-image.png',OWN+'/early-access')
+PLAY_OK=('https://groups.google.com/g/sikka/about','https://play.google.com/apps/internaltest/4699989819095018686','https://play.google.com/apps/testing/com.sikkaexpense.app')
 FORM=re.compile(r'^https://docs\.google\.com/forms/d/e/([A-Za-z0-9_-]+)/viewform$')
 ATTR=re.compile(r'''\b(href|src|action|srcset|data|poster|content)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))''',re.I|re.S)
 for pg in pages:
@@ -48,7 +49,7 @@ for pg in pages:
             if name in('data','poster','srcset'): bad(f'{pg}: unexpected {name}= on <{tag}>'); continue
             if val.startswith('//'): bad(f'{pg}: protocol-relative URL {val}'); continue
             if val.startswith('#') or re.match(r'^/[^/]',val) or val=='/' or val=='mailto:s.karankjs@gmail.com': continue
-            if val in (APP,*LEGAL,*OWN_OK): continue
+            if val in (APP,*LEGAL,*OWN_OK,*PLAY_OK): continue
             fm=FORM.match(val)
             if fm:
                 if release and fm.group(1)=='REPLACE_WITH_FORM_ID': bad(f'{pg}: Google Form placeholder still present (release)')
@@ -64,7 +65,7 @@ for pg in pages:
         if not re.search(r'\bid\s*=\s*"%s"'%re.escape(t),h): bad(f'{pg}: anchor #{t} has no target')
     # local files
     for f in set(re.findall(r'(?:href|src|content)\s*=\s*"(/[^/"#][^"#]*)',h)):
-        if not os.path.exists('.'+f): bad(f'{pg}: missing file {f}')
+        if not (os.path.exists('.'+f) or os.path.exists('.'+f+'.html')): bad(f'{pg}: missing file {f}')
     if re.search(r'\bREPLACE_WITH_FORM_ID\b',h) and release: pass
 js=rd('app.js')
 for pat in (r'\bFunction\s*\(',r'\beval\s*\(',r'setTimeout\s*\(\s*["\']',r'setInterval\s*\(\s*["\']',r'innerHTML',r'outerHTML',r'insertAdjacentHTML',r'document\s*\.\s*write'):
