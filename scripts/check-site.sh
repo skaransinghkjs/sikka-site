@@ -13,6 +13,7 @@ def rd(f): return open(f,encoding='utf-8').read()
 pages=['index.html','404.html','early-access.html']
 APP='https://apps.apple.com/app/id6843306898'
 LEGAL=['https://skaransinghkjs.github.io/sikka-legal/'+x+'.html' for x in ('privacy','terms','support')]
+INSTA='https://www.instagram.com/sikka.dailyexpenses/'
 OWN='https://sikkaexpense.in'
 OWN_OK=(OWN+'/',OWN+'/assets/og-image.png',OWN+'/early-access')
 PLAY_OK=('https://groups.google.com/g/sikka/about','https://play.google.com/apps/internaltest/4699989819095018686','https://play.google.com/apps/testing/com.sikkaexpense.app')
@@ -49,7 +50,7 @@ for pg in pages:
             if name in('data','poster','srcset'): bad(f'{pg}: unexpected {name}= on <{tag}>'); continue
             if val.startswith('//'): bad(f'{pg}: protocol-relative URL {val}'); continue
             if val.startswith('#') or re.match(r'^/[^/]',val) or val=='/' or val=='mailto:s.karankjs@gmail.com': continue
-            if val in (APP,*LEGAL,*OWN_OK,*PLAY_OK): continue
+            if val in (APP,INSTA,*LEGAL,*OWN_OK,*PLAY_OK): continue
             fm=FORM.match(val)
             if fm:
                 if release and fm.group(1)=='REPLACE_WITH_FORM_ID': bad(f'{pg}: Google Form placeholder still present (release)')
