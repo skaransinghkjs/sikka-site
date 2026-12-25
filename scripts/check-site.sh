@@ -65,7 +65,7 @@ for pg in pages:
         if not re.search(r'\bid\s*=\s*"%s"'%re.escape(t),h): bad(f'{pg}: anchor #{t} has no target')
     # asset stamps must match the file contents
     import hashlib
-    for path in ('/site.css','/app.js'):
+    for path in ('/site.css','/app.js','/favicon.ico','/assets/favicon.svg','/assets/favicon-32.png','/assets/apple-touch-icon.png'):
         want=hashlib.sha256(open('.'+path,'rb').read()).hexdigest()[:8]
         for mm in re.finditer(r'(?:href|src)="'+re.escape(path)+r'(\?v=([0-9a-f]+))?"',h):
             if mm.group(2)!=want: bad(f'{pg}: {path} stamp is stale or missing (run: python3 -I scripts/stamp-assets.py)')
