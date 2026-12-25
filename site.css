@@ -265,3 +265,5 @@ dialog:not([open]){display:none}
 .eap-steps p a{color:#D8AE57}
 .eap-note{color:#A9B7AB;font-size:15px}
 .eap-note a{color:#D8AE57}
+.ea-cta .ea-alt{font-size:14px;color:#C9D3C6;text-align:center}
+.ea-cta .ea-alt a{color:#D8AE57}
