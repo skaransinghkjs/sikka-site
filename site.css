@@ -267,3 +267,12 @@ dialog:not([open]){display:none}
 .eap-note a{color:#D8AE57}
 .ea-cta .ea-alt{font-size:14px;color:#C9D3C6;text-align:center}
 .ea-cta .ea-alt a{color:#D8AE57}
+.eap-desk{display:none;align-items:center;gap:20px;background:#F3EBDC;color:#0B1A15;border-radius:20px;padding:16px 20px}
+.eap-desk img{flex:none;border-radius:8px}
+.eap-desk p{color:#35453D;font-size:15px}
+@media (min-width:761px){.eap-desk{display:flex}}
+.eap-steps a.btn-primary:visited{background:#2A6552;color:#F3EBDC}
+.eap-help{background:#0F2B22;border:1px solid #1F3A30;border-radius:20px;padding:20px 22px}
+.eap-help h2{font-size:20px;margin-bottom:8px}
+.eap-help ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#B9C6BB;font-size:15px}
+.eap-help a{color:#D8AE57}
