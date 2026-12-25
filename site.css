@@ -28,8 +28,13 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #D8
 .sb.dk:hover{background:#17694D;border-color:#17694D;color:#F3EBDC}
 .sb.dk:focus-visible{outline-color:#17694D}
 .sb.sm{width:auto;min-height:44px;padding:6px 14px;font-size:14px;gap:8px}
+.sb.ig{width:auto;gap:8px;padding:8px 16px;background:transparent;color:#F3EBDC;border-color:rgba(243,235,220,.55);font-size:15px;font-weight:600}
+.sb.ig:hover{background:#D8AE57;border-color:#D8AE57;color:#0B1A15}
+.sb.ig.dk{background:transparent;color:#0B1A15;border-color:rgba(11,26,21,.55)}
+.sb.ig.dk:hover{background:#17694D;border-color:#17694D;color:#F3EBDC}
 @media (prefers-reduced-motion:no-preference){.sb{transition:background .2s,color .2s}.chev{transition:transform .2s}}
-@media (max-width:520px){.sbrow{flex-direction:column}.sb{width:100%}}
+@media (min-width:521px){.sbrow .sb:not(.ig){width:auto;flex:1 1 0;max-width:220px;min-width:0;padding:8px 14px;gap:10px}.sb.ig{flex:0 0 auto;padding:8px 14px}}
+@media (max-width:520px){.sbrow{flex-direction:column}.sb,.sb.ig{width:100%}.sb.ig{justify-content:center}}
 
 /* header */
 .hdr{border-bottom:1px solid #1F3A30}
