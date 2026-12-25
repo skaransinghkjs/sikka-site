@@ -245,3 +245,4 @@ dialog:not([open]){display:none}
 .nf{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:56px 0}
 .nf .wrap{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
 .nf h1{font-size:clamp(40px,6vw,64px);line-height:1.05}
+.slogan{font-size:clamp(22px,3.2vw,28px);line-height:1.25;color:#D8AE57;margin:18px 0 10px;max-width:520px}
