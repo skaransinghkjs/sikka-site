@@ -6,7 +6,7 @@ scripts/check-site.sh fails if a stamp is out of date."""
 import hashlib, re, glob
 def h(p): return hashlib.sha256(open(p,'rb').read()).hexdigest()[:8]
 stamps={'/site.css':h('site.css'),'/app.js':h('app.js')}
-ICONS=['/favicon.ico','/assets/favicon.svg','/assets/favicon-32.png','/assets/apple-touch-icon.png']
+ICONS=['/favicon.ico','/assets/favicon.svg','/assets/favicon-32.png','/assets/apple-touch-icon.png','/assets/logo-144.png']
 for i in ICONS: stamps[i]=h(i[1:])
 for page in glob.glob('*.html'):
     s=open(page,encoding='utf-8').read(); o=s
