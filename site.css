@@ -196,7 +196,6 @@ details p a{color:#D8AE57}
 .ftr .wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
 .ftr .about{display:flex;flex-direction:column;gap:8px;max-width:340px}
 .ftr .about .serif{font-size:22px}
-.ftr .about p{color:#B9C6BB;font-size:14px}
 .ftr nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:flex-start;font-size:15px}
 .ftr nav a{padding:0;min-height:44px;display:inline-flex;align-items:center}
 .fine{width:100%;color:#A9B7AB;font-size:13px;border-top:1px solid #1F3A30;padding-top:20px}
