@@ -13,6 +13,8 @@ def rd(f): return open(f,encoding='utf-8').read()
 pages=['index.html','404.html']
 APP='https://apps.apple.com/app/id6843306898'
 LEGAL=['https://skaransinghkjs.github.io/sikka-legal/'+x+'.html' for x in ('privacy','terms','support')]
+OWN='https://sikkaexpense.in'
+OWN_OK=(OWN+'/',OWN+'/assets/og-image.png')
 FORM=re.compile(r'^https://docs\.google\.com/forms/d/e/([A-Za-z0-9_-]+)/viewform$')
 ATTR=re.compile(r'''\b(href|src|action|srcset|data|poster|content)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))''',re.I|re.S)
 for pg in pages:
@@ -46,7 +48,7 @@ for pg in pages:
             if name in('data','poster','srcset'): bad(f'{pg}: unexpected {name}= on <{tag}>'); continue
             if val.startswith('//'): bad(f'{pg}: protocol-relative URL {val}'); continue
             if val.startswith('#') or re.match(r'^/[^/]',val) or val=='/' or val=='mailto:s.karankjs@gmail.com': continue
-            if val in (APP,*LEGAL): continue
+            if val in (APP,*LEGAL,*OWN_OK): continue
             fm=FORM.match(val)
             if fm:
                 if release and fm.group(1)=='REPLACE_WITH_FORM_ID': bad(f'{pg}: Google Form placeholder still present (release)')
@@ -68,7 +70,9 @@ js=rd('app.js')
 for pat in (r'\bFunction\s*\(',r'\beval\s*\(',r'setTimeout\s*\(\s*["\']',r'setInterval\s*\(\s*["\']',r'innerHTML',r'outerHTML',r'insertAdjacentHTML',r'document\s*\.\s*write'):
     if re.search(pat,js): bad(f'app.js: forbidden {pat}')
 if re.search(r'unsafe-inline',rd('site.css')): bad('site.css odd')
-if release and not os.path.exists('CNAME'): print('NOTE: no CNAME file yet')
+if release:
+    if not os.path.exists('CNAME'): bad('CNAME file missing')
+    elif rd('CNAME').strip()!='sikkaexpense.in': bad('CNAME is not sikkaexpense.in')
 if release and 'rel="canonical"' not in rd('index.html'): print('NOTE: no canonical link yet')
 if fails:
     for f in dict.fromkeys(fails): print('FAIL:',f)
