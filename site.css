@@ -2,7 +2,6 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#F3EBDC;background:#0B1A15;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,p{margin:0}
 img,svg{max-width:100%}
@@ -202,45 +201,9 @@ details p a{color:#D8AE57}
 .ftr nav a{padding:0;min-height:44px;display:inline-flex;align-items:center}
 .fine{width:100%;color:#A9B7AB;font-size:13px;border-top:1px solid #1F3A30;padding-top:20px}
 
-/* early-access content (dialog + no-JS fallback) */
-.ea{display:flex;flex-direction:column;gap:28px}
-.ea-head{display:flex;flex-direction:column;gap:12px}
-.ea-head h2{font-size:clamp(30px,4vw,44px);line-height:1.1}
-.ea-head p.sub{color:#C9D3C6;font-size:18px}
-.ea-cta{display:flex;flex-direction:column;gap:14px;background:#14382C;border:1px solid #2A6552;border-radius:24px;padding:24px}
 .btn-primary{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;border-radius:14px;background:#D8AE57;color:#0B1A15;font-size:17px;font-weight:700;text-decoration:none;border:0;font-family:inherit;text-align:center}
 .btn-primary:hover{background:#F3EBDC}
 .btn-primary:focus-visible{outline-color:#F3EBDC}
-.ea-cta p{font-size:14px;color:#C9D3C6}
-.ea-cta p a{color:#D8AE57}
-.ea-more{border-top:1px solid #1F3A30;padding-top:28px;display:flex;flex-direction:column;gap:20px}
-.ea-more h3{font-size:24px}
-.ea-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;color:#F3EBDC;font-size:16px}
-.ea-list li{display:flex;gap:10px;align-items:flex-start}
-.ea-list svg{flex:0 0 auto;margin-top:3px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:16px}
-.steps li{background:#112A21;border:1px solid #1F3A30;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.steps .n{font-size:28px;color:#D8AE57}
-.steps h4{font-size:17px}
-.steps p{color:#B9C6BB;font-size:15px}
-.ea-more .note{color:#A9B7AB;font-size:14px}
-.ea-iphone{display:flex;flex-direction:column;gap:12px}
-
-dialog.eadlg{padding:0;border:0;border-radius:28px;width:calc(100% - 32px);max-width:680px;max-height:calc(100% - 32px);background:#0F2B22;color:#F3EBDC;overflow:auto;font-family:inherit;line-height:1.55}
-dialog.eadlg::backdrop{background:rgba(5,13,10,.74)}
-.dlg-in{position:relative}
-.dlg-x{position:sticky;top:0;height:0;display:flex;justify-content:flex-end;z-index:2}
-.dlg-x button{margin:12px 12px 0 0;width:44px;height:44px;border-radius:50%;border:1.5px solid #34524A;background:#14382C;color:#F3EBDC;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.dlg-body{padding:40px 32px 36px}
-.dlg-body .ea-head{padding-right:36px}
-@media (max-width:640px){dialog.eadlg{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}.dlg-body{padding:40px 20px 32px}}
-
-/* fallback: visible by default (no JS, old browsers, JS failure); app.js adds .js only when <dialog> is supported */
-.ea-fallback{display:block;background:#0F2B22;padding:56px 0;border-top:1px solid #1F3A30}
-.ea-fallback .wrap{max-width:680px}
-.js .ea-fallback{display:none}
-dialog:not([open]){display:none}
-
 /* 404 */
 .nf{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:56px 0}
 .nf .wrap{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
@@ -265,9 +228,15 @@ dialog:not([open]){display:none}
 .eap-steps p a{color:#D8AE57}
 .eap-note{color:#A9B7AB;font-size:15px}
 .eap-note a{color:#D8AE57}
-.ea-cta .ea-alt{font-size:14px;color:#C9D3C6;text-align:center}
-.ea-cta .ea-alt a{color:#D8AE57}
-@media (min-width:761px){.eap-help{color:#B9C6BB;font-size:15px}
+.eap-help{color:#B9C6BB;font-size:15px}
 .eap-help a{color:#D8AE57}
 .eap-steps .btn-primary{margin-top:4px}
 .eap-shot{display:block;width:100%;max-width:320px;height:auto;border-radius:14px}
+.eap-more{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.eap-more h2{font-size:22px}
+.eap-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;color:#F3EBDC;font-size:16px}
+.eap-list li{display:flex;gap:10px;align-items:flex-start}
+.eap-list svg{flex:0 0 auto;margin-top:3px}
+.eap-pre{color:#B9C6BB;font-size:15px}
+.eap-ios{color:#B9C6BB;font-size:15px}
+.eap-ios a{color:#D8AE57}
